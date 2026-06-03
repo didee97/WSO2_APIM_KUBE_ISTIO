@@ -43,7 +43,7 @@ spec:
               fieldPath: status.podIP
         - name: JVM_MEM_OPTS
           value: -Xms2048m -Xmx2048m
-        image: docker.io/bimdevops/wso2-apim-acp-mysql@sha256:3bbb485221ad5a91b399a41eb401e62b9df691809fb89e7fa735e03a2dd509d2
+        image: docker.io/bimdevops/wso2-apim-acp-mssql@sha256:7d398805a4631177c224cfed8f7a4befb43cbed19ebcbd9856e6245fc9d81e7d
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:

@@ -17,11 +17,12 @@ data:
     create_admin_account = true
 
     [database.shared_db]
-    type = "mysql"
-    url = "jdbc:mysql://<DB_URL>:3306/WSO2AM_SHARED_DB?useSSL=false&amp;allowPublicKeyRetrieval=true"
+    type = "mssql"
+    url = "jdbc:sqlserver://<MSSQL_DB_URL>:1433;databaseName=WSO2AM_SHARED_DB;encrypt=true;trustServerCertificate=true;"
     username = "wso2carbon"
     password = "wso2carbon"
-    driver = "com.mysql.cj.jdbc.Driver"
+    driver = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
+    validationQuery = "SELECT 1"
 
     [database.shared_db.pool_options]
     defaultAutoCommit = "true"
