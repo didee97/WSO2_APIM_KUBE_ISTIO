@@ -33,19 +33,6 @@ spec:
                   - apim-gw-wso2am-universal-gw
               topologyKey: topology.kubernetes.io/zone
             weight: 100
-      initContainers:
-      - name: filebeat-sidecar
-        image: docker.elastic.co/beats/filebeat:8.19.0
-        args: [
-          "-c", "/etc/filebeat/filebeat.yml",
-          "-e",
-        ]
-        restartPolicy: Always
-        volumeMounts:
-        - name: shared-logs
-          mountPath: /home/wso2carbon/wso2am-universal-gw-4.7.0/repository/logs/
-        - name: filebeat-config
-          mountPath: /etc/filebeat/
       containers:
       - env:
         - name: PROFILE_NAME
@@ -136,8 +123,6 @@ spec:
         - mountPath: /home/wso2carbon/wso2-config-volume/repository/conf/deployment.toml
           name: wso2am-gateway-conf
           subPath: deployment.toml
-        - name: shared-logs
-          mountPath: /home/wso2carbon/wso2am-universal-gw-4.7.0/repository/logs/
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler
@@ -150,8 +135,3 @@ spec:
           defaultMode: 263
           name: apim-gw-wso2am-universal-gw-conf
         name: wso2am-gateway-conf
-      - name: shared-logs
-        emptyDir: {}
-      - name: filebeat-config
-        configMap:
-          name: filebeat-sidecar-config

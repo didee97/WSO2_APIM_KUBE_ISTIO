@@ -1,29 +1,27 @@
-apiVersion: gateway.networking.k8s.io/v1
-kind: GatewayClass
-metadata:
-  name: envoy-gateway
-spec:
-  controllerName: gateway.envoyproxy.io/gatewayclass-controller
----
-apiVersion: gateway.networking.k8s.io/v1
+apiVersion: networking.istio.io/v1beta1
 kind: Gateway
 metadata:
   name: wso2-gateway
-  namespace: envoy-gateway-system
+  namespace: istio-system
 spec:
-  gatewayClassName: envoy-gateway
-  listeners:
-    - name: https
-      port: 443
-      protocol: HTTPS
-      hostname: "*.example.com"
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 443
+        name: https-apim
+        protocol: HTTPS
       tls:
-        mode: Terminate
-        certificateRefs:
-          - group: ""
-            kind: Secret
-            name: wso2-ingress-cert
-            namespace: envoy-gateway-system
-      allowedRoutes:
-        namespaces:
-          from: All
+        mode: SIMPLE
+        credentialName: wso2-ingress-cert
+      hosts:
+        - "apim.example.com"
+    - port:
+        number: 443
+        name: https-gw
+        protocol: HTTPS
+      tls:
+        mode: SIMPLE
+        credentialName: wso2-ingress-cert
+      hosts:
+        - "gw.example.com"
