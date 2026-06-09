@@ -1,0 +1,35 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: apim-route
+  namespace: wso2-cp
+spec:
+  parentRefs:
+    - name: wso2-gateway
+      namespace: istio-system
+      sectionName: https
+  hostnames:
+    - "apim.example.com"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+      - group: "" 
+        kind: Service 
+        name: apim-wso2am-acp-service
+        port: 9443
+---
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: apim-backend-tls-settings
+  namespace: wso2-cp
+spec:
+  # This targets traffic going to your WSO2 Service
+  host: apim-wso2am-acp-service.wso2-cp.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: SIMPLE
+      insecureSkipVerify: true

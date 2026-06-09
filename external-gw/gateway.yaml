@@ -1,0 +1,35 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: external-gw-route
+  namespace: wso2-external-gw
+spec:
+  parentRefs:
+    - name: wso2-gateway
+      namespace: istio-system
+      sectionName: https
+  hostnames:
+    - "external-gw.example.com"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+      - group: ""
+        kind: Service
+        name: apim-gw-wso2am-universal-gw-service
+        port: 8243
+---
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: external-gw-backend-tls-settings
+  namespace: wso2-external-gw
+spec:
+  # Targets outbound traffic going to your external gateway FQDN
+  host: apim-gw-wso2am-universal-gw-service.wso2-external-gw.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: SIMPLE
+      insecureSkipVerify: true

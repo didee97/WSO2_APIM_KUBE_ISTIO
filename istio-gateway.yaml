@@ -1,45 +1,22 @@
-apiVersion: networking.istio.io/v1beta1
+apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
   name: wso2-gateway
   namespace: istio-system
 spec:
-  selector:
-    istio: ingressgateway
-  servers:
-    - port:
-        number: 443
-        name: https-apim
-        protocol: HTTPS
+  gatewayClassName: istio
+  listeners:
+    - name: https
+      port: 443
+      protocol: HTTPS
+      hostname: "*.example.com"
       tls:
-        mode: SIMPLE
-        credentialName: wso2-ingress-cert
-      hosts:
-        - "apim.example.com"
-    - port:
-        number: 443
-        name: https-internal-gw
-        protocol: HTTPS
-      tls:
-        mode: SIMPLE
-        credentialName: wso2-ingress-cert
-      hosts:
-        - "internal-gw.example.com"
-    - port:
-        number: 443
-        name: https-external-gw
-        protocol: HTTPS
-      tls:
-        mode: SIMPLE
-        credentialName: wso2-ingress-cert
-      hosts:
-        - "external-gw.example.com"
-    - port:
-        number: 443
-        name: https-is
-        protocol: HTTPS
-      tls:
-        mode: SIMPLE
-        credentialName: wso2-ingress-cert
-      hosts:
-        - "wso2is.example.com"
+        mode: Terminate
+        certificateRefs:
+          - group: ""
+            kind: Secret
+            name: wso2-ingress-cert
+            namespace: istio-system
+      allowedRoutes:
+        namespaces:
+          from: All

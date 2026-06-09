@@ -6,7 +6,7 @@ metadata:
 spec:
   parentRefs:
     - name: wso2-gateway
-      namespace: envoy-gateway-system
+      namespace: istio-system
       sectionName: https
   hostnames:
     - "internal-gw.example.com"
@@ -16,21 +16,20 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-      - group: gateway.envoyproxy.io
-        kind: Backend
-        name: internal-gw-backend
+      - group: ""
+        kind: Service
+        name: apim-gw-wso2am-universal-gw-service
         port: 8243
 ---
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: Backend
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
 metadata:
-  name: internal-gw-backend
+  name: internal-gw-backend-tls-settings
   namespace: wso2-internal-gw
 spec:
-  type: Endpoints
-  endpoints:
-  - fqdn:
-      hostname: apim-gw-wso2am-universal-gw-service.wso2-internal-gw.svc.cluster.local
-      port: 8243
-  tls:
-    insecureSkipVerify: true
+  # Targets outbound traffic going to your internal gateway FQDN
+  host: apim-gw-wso2am-universal-gw-service.wso2-internal-gw.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: SIMPLE
+      insecureSkipVerify: true

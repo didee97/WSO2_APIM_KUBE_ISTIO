@@ -24,31 +24,33 @@ The deployment consists of:
 
 ### 1. Install Istio
 
+Install or upgrade the Kubernetes Gateway API CRDs
+
+```bash
+kubectl get crd gateways.gateway.networking.k8s.io &> /dev/null || \
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.5.1/experimental-install.yaml
+```
+
 Download and install Istio:
 
 ```bash
 curl -L https://istio.io/downloadIstio | ISTIO_VERSION=1.26.0 TARGET_ARCH=x86_64 sh -
 export PATH=$PWD/istio-1.26.0//bin:$PATH
+istioctl install --set profile=ambient
 ```
 
 The installation directory contains:
 - Sample applications in samples/
 - The istioctl client binary in the bin/ directory.
 
-### 2. Create WSO2 namespaces and enable Istio sidecar injection
+### 2. Create WSO2 namespaces 
 
 ```bash
 kubectl create ns wso2-cp 
 kubectl create ns wso2-is 
 kubectl create ns wso2-internal-gw 
 kubectl create ns wso2-external-gw
-kubectl label ns wso2-cp istio-injection=enabled --overwrite
-kubectl label ns wso2-is istio-injection=enabled --overwrite
-kubectl label ns wso2-internal-gw istio-injection=enabled --overwrite
-kubectl label ns wso2-external-gw istio-injection=enabled --overwrite
 ```
-
-This ensures Istio sidecars are automatically injected into APIM pods.
 
 ### 3. Generate local certificates
 
@@ -69,13 +71,6 @@ kubectl -n istio-system create secret tls wso2-ingress-cert \
   --cert=certificates/server.crt \
   --key=certificates/server.key \
   --dry-run=client -o yaml | kubectl apply -f -
-```
-
-Restart the Istio ingress gateway to apply the secret:
-
-```bash
-kubectl -n istio-system rollout restart deploy/istio-ingressgateway
-kubectl -n istio-system rollout status deploy/istio-ingressgateway
 ```
 
 ### 5. Build APIM Images (Optional)
