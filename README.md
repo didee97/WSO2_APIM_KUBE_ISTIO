@@ -29,6 +29,7 @@ Download and install Istio:
 ```bash
 curl -L https://istio.io/downloadIstio | ISTIO_VERSION=1.26.0 TARGET_ARCH=x86_64 sh -
 export PATH=$PWD/istio-1.26.0//bin:$PATH
+istioctl install -f istio-config.yaml
 ```
 
 The installation directory contains:
