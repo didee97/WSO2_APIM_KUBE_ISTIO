@@ -1,6 +1,6 @@
-# WSO2 API Manager with Istio on Kubernetes
+# WSO2 API Manager with Istio Ambient on Kubernetes
 
-This repository contains Kubernetes deployment configurations for WSO2 API Manager integrated with Istio service mesh. The setup includes deployment manifests for WSO2 API Manager Control Plane and Gateway components, along with Istio configurations for traffic management and security.
+This repository contains Kubernetes deployment configurations for WSO2 API Manager integrated with Istio Ambient. The setup includes deployment manifests for WSO2 API Manager Control Plane and Gateway components, along with Istio configurations for traffic management and security.
 
 ## Prerequisites
 
