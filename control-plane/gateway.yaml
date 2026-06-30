@@ -6,7 +6,7 @@ metadata:
 spec:
   parentRefs:
     - name: wso2-gateway
-      namespace: envoy-gateway-system
+      namespace: istio-system
       sectionName: https
   hostnames:
     - "apim.example.com"
@@ -16,22 +16,20 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-      - group: gateway.envoyproxy.io
-        kind: Backend
-        name: apim-backend
+      - group: "" 
+        kind: Service 
+        name: apim-wso2am-acp-service
         port: 9443
 ---
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: Backend
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
 metadata:
-  name: apim-backend
+  name: apim-backend-tls-settings
   namespace: wso2-cp
 spec:
-  type: Endpoints
-  endpoints:
-  - fqdn:
-      hostname: apim-wso2am-acp-service.wso2-cp.svc.cluster.local
-      port: 9443
-  tls:
-    insecureSkipVerify: true
-
+  # This targets traffic going to your WSO2 Service
+  host: apim-wso2am-acp-service.wso2-cp.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: SIMPLE
+      insecureSkipVerify: true
